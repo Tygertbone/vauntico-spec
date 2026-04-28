@@ -7,7 +7,7 @@
   "description": "Open specification for the Vauntico Credit File format",
   "repository": {
     "type": "git",
-    "url": "https://github.com/tygatjamesd/vauntico-spec"
+    "url": "https://github.com/Tygertbone/vauntico-spec"
   },
   "keywords": [
     "vauntico",

@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.vauntico.com/schemas/credit-file/v1/credit-file.schema.json",
+  "title": "Vauntico Credit File",
+  "description": "A portable, verifiable record of a professional's trust assessment. Fields are designed to support independent verification without exposing the scoring methodology.",
+  "type": "object",
+  "required": [
+    "spec_version",
+    "genesis_id",
+    "issued_at",
+    "expires_at",
+    "trust_score",
+    "score_factors",
+    "issuer",
+    "hash_signature"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "spec_version": {
+      "type": "string",
+      "description": "Semantic version of the Credit File specification used to produce this file. Verifiers MUST reject files whose major version differs from their own.",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$",
+      "examples": ["1.0.0"]
+    },
+    "genesis_id": {
+      "type": "string",
+      "description": "Issuer-assigned opaque identifier for the professional. Format: two-letter country code, an alphanumeric segment, and a numeric suffix. Verifiers treat this as opaque.",
+      "pattern": "^[A-Z]{2}-[A-Z0-9]+-[0-9]+$",
+      "minLength": 7,
+      "maxLength": 64,
+      "examples": ["ZA-DEMO-001"]
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "RFC 3339 timestamp at which this file was issued (UTC, Z suffix).",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+      "examples": ["2026-04-28T06:00:00Z"]
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "RFC 3339 timestamp after which this file is no longer valid (UTC, Z suffix). Verifiers MUST reject expired files.",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+      "examples": ["2026-07-28T06:00:00Z"]
+    },
+    "trust_score": {
+      "type": "integer",
+      "description": "Composite trust score in the range 0–1000. Higher is better. Verifiers do not interpret band boundaries; they only confirm the value is within range.",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "score_factors": {
+      "type": "array",
+      "description": "Signal sources considered in this assessment. Contribution bands (low/mid/high) are ordinal indicators only; exact weights are proprietary.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["provider", "contribution_band"],
+        "additionalProperties": false,
+        "properties": {
+          "provider": {
+            "type": "string",
+            "description": "Identifier for the signal source (e.g. 'github', 'supabase', 'vercel'). Lowercase, no spaces.",
+            "pattern": "^[a-z0-9_-]+$",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "contribution_band": {
+            "type": "string",
+            "description": "Ordinal band indicating this provider's relative contribution to the trust score. Exact numeric ranges are not specified.",
+            "enum": ["low", "mid", "high"]
+          }
+        }
+      }
+    },
+    "issuer": {
+      "type": "object",
+      "description": "Identity of the issuing authority.",
+      "required": ["name", "public_key_id"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Human-readable issuer name.",
+          "minLength": 1,
+          "maxLength": 128,
+          "examples": ["Vauntico Trust Authority"]
+        },
+        "public_key_id": {
+          "type": "string",
+          "description": "Opaque reference to the issuer's public key used to produce hash_signature. Verifiers use this to select the correct key from their trust store.",
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "minLength": 1,
+          "maxLength": 128,
+          "examples": ["vauntico-trust-key-2026-01"]
+        }
+      }
+    },
+    "hash_signature": {
+      "type": "string",
+      "description": "Lowercase hex-encoded SHA-256 digest of the canonical form of this document. The canonical form is produced by: (1) removing the hash_signature field, (2) sorting all object keys lexicographically at every depth, (3) serializing to UTF-8 JSON with no whitespace. See SPEC.md §Canonical Form.",
+      "pattern": "^[0-9a-f]{64}$",
+      "examples": ["a3f1...b9e2"]
+    }
+  },
+  "examples": [
+    {
+      "spec_version": "1.0.0",
+      "genesis_id": "ZA-DEMO-001",
+      "issued_at": "2026-04-28T06:00:00Z",
+      "expires_at": "2026-07-28T06:00:00Z",
+      "trust_score": 712,
+      "score_factors": [
+        { "provider": "github", "contribution_band": "high" },
+        { "provider": "supabase", "contribution_band": "mid" },
+        { "provider": "vercel", "contribution_band": "mid" }
+      ],
+      "issuer": {
+        "name": "Vauntico Trust Authority",
+        "public_key_id": "vauntico-trust-key-2026-01"
+      },
+      "hash_signature": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ]
+}

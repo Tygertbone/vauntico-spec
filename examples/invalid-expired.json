@@ -1,0 +1,18 @@
+{
+  "_comment": "INVALID: expires_at is 2026-01-01T06:00:00Z, which is before the file was issued in the public spec repository (April 2026). Verifiers will reject this with an expiry reason.",
+  "spec_version": "1.0.0",
+  "genesis_id": "ZA-DEMO-001",
+  "issued_at": "2025-10-01T06:00:00Z",
+  "expires_at": "2026-01-01T06:00:00Z",
+  "trust_score": 712,
+  "score_factors": [
+    { "provider": "github", "contribution_band": "high" },
+    { "provider": "supabase", "contribution_band": "mid" },
+    { "provider": "vercel", "contribution_band": "mid" }
+  ],
+  "issuer": {
+    "name": "Vauntico Trust Authority",
+    "public_key_id": "vauntico-trust-key-2026-01"
+  },
+  "hash_signature": "96066fafd90218c8359e976af7c5a86d7b65bca5b497eb6953a825aa66708451"
+}

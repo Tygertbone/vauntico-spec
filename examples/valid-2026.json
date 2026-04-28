@@ -1,0 +1,17 @@
+{
+  "spec_version": "1.0.0",
+  "genesis_id": "ZA-DEMO-001",
+  "issued_at": "2026-04-28T06:00:00Z",
+  "expires_at": "2026-07-28T06:00:00Z",
+  "trust_score": 712,
+  "score_factors": [
+    { "provider": "github", "contribution_band": "high" },
+    { "provider": "supabase", "contribution_band": "mid" },
+    { "provider": "vercel", "contribution_band": "mid" }
+  ],
+  "issuer": {
+    "name": "Vauntico Trust Authority",
+    "public_key_id": "vauntico-trust-key-2026-01"
+  },
+  "hash_signature": "b5087a581477a0a030bdb07c8f488e636494010c4f66f41edf659d0f704521cf"
+}

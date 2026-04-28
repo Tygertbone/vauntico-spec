@@ -1,0 +1,19 @@
+{
+  "name": "@vauntico/spec",
+  "version": "0.0.0",
+  "type": "module",
+  "license": "MIT",
+  "private": false,
+  "description": "Open specification for the Vauntico Credit File format",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tygatjamesd/vauntico-spec"
+  },
+  "keywords": [
+    "vauntico",
+    "credit",
+    "specification",
+    "verification",
+    "typescript"
+  ]
+}
